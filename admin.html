@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Ink Penguins — Admin</title>
+  <meta name="theme-color" content="#F4EBD8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF6B1A'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23101010'%3EIP%3C/text%3E%3C/svg%3E">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap');
+    :root{--cream:#F4EBD8;--paper:#FFF9EC;--ink:#101010;--lime:#C9F24B;--orange:#FF6B1A;--gold:#FFC53D;--forest:#173E2C;--muted:#6E6557;--shadow:6px 6px 0 var(--ink);--shadow-sm:3px 3px 0 var(--ink)}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.45}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(rgba(16,16,16,.12) 1px,transparent 1px);background-size:22px 22px}
+    .wrap{width:min(100% - 32px,1180px);margin-inline:auto}
+    .top{background:var(--ink);color:var(--cream);border-bottom:3px solid var(--ink);padding:14px 0}
+    .top-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.03em;font-size:19px}
+    .brand-badge{width:42px;height:42px;border-radius:50%;background:var(--orange);border:2px solid var(--cream);display:grid;place-items:center;font-weight:800;font-size:14px}
+    .top small{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#cfc6b4}
+    main{padding:36px 0 64px}
+    h1{font-size:clamp(34px,5vw,56px);line-height:1;letter-spacing:-.04em;margin:0 0 8px}
+    .sub{color:var(--muted);margin:0 0 24px;max-width:62ch}
+    .panel{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+    .login-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+    .field{flex:1;min-width:240px;display:grid;gap:6px}
+    label{font-weight:800;font-size:13px}
+    .input-wrap{border:3px solid var(--ink);border-radius:14px;background:var(--cream);display:flex;align-items:center}
+    .input-wrap:focus-within{box-shadow:0 0 0 4px var(--lime)}
+    input{width:100%;border:0;outline:0;background:transparent;padding:13px 12px;font:inherit;font-size:16px;font-weight:600;min-width:0}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border:3px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-weight:800;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s}
+    .btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+    .btn.primary{background:var(--orange)}
+    .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:var(--shadow-sm)}
+    .msg{min-height:22px;margin:10px 0 0;font-size:14px;font-weight:700;color:#a63300}
+    .msg.ok{color:var(--forest)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+    .stat{background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:14px;box-shadow:var(--shadow-sm)}
+    .stat b{display:block;font-size:30px;line-height:1}
+    .stat span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}
+    .stat.lime{background:var(--lime)}
+    .stat.gold{background:var(--gold)}
+    .stat.orange{background:var(--orange)}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+    .panel-head h2{font-size:26px;letter-spacing:-.03em;margin:0}
+    .pill{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;background:var(--lime)}
+    .table-wrap{overflow:auto;border:3px solid var(--ink);border-radius:16px;background:var(--paper)}
+    table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+    th,td{padding:10px 12px;text-align:left;border-bottom:2px solid var(--ink);vertical-align:top}
+    th{background:var(--ink);color:var(--cream);font-size:11px;text-transform:uppercase;letter-spacing:.08em;position:sticky;top:0}
+    tr:last-child td{border-bottom:0}
+    td.mono{font-family:'DM Mono',monospace;font-size:12px;word-break:break-all}
+    .badge{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;text-transform:uppercase}
+    .badge.pending{background:var(--gold)}
+    .badge.whitelisted{background:var(--lime)}
+    .badge.rejected{background:var(--orange)}
+    select{border:2px solid var(--ink);border-radius:8px;padding:5px 6px;background:var(--paper);font:inherit;font-size:12px;font-weight:700}
+    .empty{padding:28px;text-align:center;color:var(--muted);font-weight:600}
+    @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:18px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand"><span class="brand-badge">IP</span><span>INK PENGUINS</span></div>
+      <small>Admin console · private</small>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Whitelist admin.</h1>
+      <p class="sub">Enter the admin key to load wallet entries, update statuses and export the list. Keep this file and key private.</p>
+
+      <section class="panel">
+        <form id="adminForm">
+          <div class="login-row">
+            <div class="field">
+              <label for="adminKey">Admin key</label>
+              <div class="input-wrap"><input id="adminKey" type="password" autocomplete="current-password" placeholder="Enter admin key"></div>
+            </div>
+            <button class="btn primary" type="submit" id="loadBtn">Load entries</button>
+            <button class="btn" type="button" id="exportBtn" disabled>Export CSV</button>
+          </div>
+          <p class="msg" id="adminMsg" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <div class="stats" id="stats" hidden>
+        <div class="stat"><b id="statTotal">0</b><span>Total entries</span></div>
+        <div class="stat lime"><b id="statWhitelisted">0</b><span>Whitelisted</span></div>
+        <div class="stat gold"><b id="statPending">0</b><span>Pending</span></div>
+        <div class="stat orange"><b id="statRejected">0</b><span>Rejected</span></div>
+      </div>
+
+      <section class="panel" id="entriesPanel" hidden>
+        <div class="panel-head">
+          <h2>Entries <span class="pill" id="entriesCount">0</span></h2>
+          <span class="pill" style="background:var(--orange)">Private</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Entered</th><th>X username</th><th>Wallet</th><th>Quests</th><th>Status</th><th>Set status</th></tr>
+            </thead>
+            <tbody id="entriesBody"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="emptyNote" hidden>No entries yet.</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const API_BASE = "https://script.google.com/macros/s/AKfycbyBlIBpDg0YRaqU7C9BcgstiY09twwCkyqHAYur4zv6mZqt1tirL73kggFlXhBDPxkcQw/exec";
+      const $ = (id) => document.getElementById(id);
+      const form = $("adminForm"), keyInput = $("adminKey"), msg = $("adminMsg"), loadBtn = $("loadBtn"), exportBtn = $("exportBtn");
+      const panel = $("entriesPanel"), body = $("entriesBody"), count = $("entriesCount"), emptyNote = $("emptyNote"), stats = $("stats");
+      let entries = [], key = "";
+
+      function setMsg(text, ok) { msg.textContent = text || ""; msg.classList.toggle("ok", !!ok); }
+      function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+      function dateLabel(iso) { try { return new Date(iso).toLocaleString(); } catch (_) { return ""; } }
+
+      async function api(action, query, options) {
+        const url = API_BASE + "?action=" + encodeURIComponent(action) + (query ? "&" + query : "");
+        const res = await fetch(url, options);
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || "Request failed.");
+        return data;
+      }
+
+      function render() {
+        const total = entries.length;
+        const w = entries.filter((e) => e.status === "whitelisted").length;
+        const p = entries.filter((e) => e.status === "pending").length;
+        const r = entries.filter((e) => e.status === "rejected").length;
+        $("statTotal").textContent = total;
+        $("statWhitelisted").textContent = w;
+        $("statPending").textContent = p;
+        $("statRejected").textContent = r;
+        count.textContent = total;
+        stats.hidden = false;
+        panel.hidden = false;
+        emptyNote.hidden = total > 0;
+        body.innerHTML = entries.slice().reverse().map((e) => {
+          const status = e.status || "pending";
+          return `<tr>
+            <td class="mono">${esc(e.id || "")}</td>
+            <td>${esc(dateLabel(e.createdAt))}</td>
+            <td>@${esc(e.username || "")}</td>
+            <td class="mono">${esc(e.wallet || "")}</td>
+            <td>${esc(Array.isArray(e.tasks) ? e.tasks.join(", ") : "")}</td>
+            <td><span class="badge ${esc(status)}">${esc(status)}</span></td>
+            <td><select data-wallet="${esc(e.wallet || "")}">${["pending", "whitelisted", "rejected"].map((s) => `<option value="${s}"${s === status ? " selected" : ""}>${s}</option>`).join("")}</select></td>
+          </tr>`;
+        }).join("");
+        body.querySelectorAll("select").forEach((sel) => {
+          sel.addEventListener("change", async () => {
+            const wallet = sel.dataset.wallet, status = sel.value;
+            sel.disabled = true;
+            try {
+              await api("adminStatus", "key=" + encodeURIComponent(key), {
+                method: "POST",
+                headers: { "content-type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ wallet, status })
+              });
+              const entry = entries.find((e) => String(e.wallet).toLowerCase() === String(wallet).toLowerCase());
+              if (entry) entry.status = status;
+              setMsg("Status updated.", true);
+              render();
+            } catch (err) {
+              setMsg(err.message || "Could not update status.");
+              render();
+            }
+          });
+        });
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        setMsg("");
+        key = keyInput.value.trim();
+        if (!key) { setMsg("Enter the admin key."); keyInput.focus(); return; }
+        loadBtn.disabled = true; loadBtn.textContent = "Loading…";
+        try {
+          const data = await api("adminEntries", "key=" + encodeURIComponent(key));
+          entries = Array.isArray(data.entries) ? data.entries : [];
+          exportBtn.disabled = entries.length === 0;
+          render();
+          setMsg("Loaded " + entries.length + " entr" + (entries.length === 1 ? "y" : "ies") + ".", true);
+        } catch (err) {
+          setMsg(err.message || "Could not load entries.");
+          panel.hidden = true; stats.hidden = true;
+        } finally {
+          loadBtn.disabled = false; loadBtn.textContent = "Load entries";
+        }
+      });
+
+      exportBtn.addEventListener("click", () => {
+        if (!entries.length) return;
+        const headers = ["id", "createdAt", "updatedAt", "username", "wallet", "tasks", "status"];
+        const csv = [headers.join(",")].concat(entries.map((e) => headers.map((h) => {
+          const value = h === "tasks" ? (e.tasks || []).join(" ") : (e[h] == null ? "" : e[h]);
+          return '"' + String(value).replace(/"/g, '""') + '"';
+        }).join(","))).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "ink-penguins-whitelist.csv";
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
+</html>
